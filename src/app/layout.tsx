@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import NavigationMenu from "../components/navbar/navigation_menu";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,8 +27,21 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    > 
+      <body className="min-h-full flex flex-col">
+        
+        
+      {/* Header */}
+      <header>
+        <NavigationMenu/>
+        <h1 className= "px-5 text-2xl font-bold"> This is the Home header</h1>
+      </header>
+      
+        {children}
+
+      {/* Footer */}
+      <footer className = "px-5 py-3 mt-auto bg-gray-100 text-center">This is the footer!!</footer>
+      </body>
     </html>
   );
 }
